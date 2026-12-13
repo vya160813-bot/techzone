@@ -1,0 +1,480 @@
+1</div><!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TECHZONE — Магазин девайсов</title>
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    background: #090b12;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+}
+
+header {
+
+    padding: 25px 8%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #222735;
+
+}
+
+.logo {
+
+    font-size: 27px;
+
+    font-weight: bold;
+
+    color: #50aaff;
+
+}
+
+header a {
+
+    color: white;
+
+    text-decoration: none;
+
+    margin-left: 20px;
+
+}
+
+.hero {
+
+    padding: 75px 8%;
+
+    background: linear-gradient(120deg, #101a30, #090b12);
+
+}
+
+.hero h1 {
+
+    font-size: 46px;
+
+    margin-bottom: 15px;
+
+}
+
+.hero p {
+
+    color: #aab3c5;
+
+    font-size: 17px;
+
+}
+
+.catalog {
+
+    padding: 45px 8%;
+
+}
+
+.catalog h2 {
+
+    margin-bottom: 25px;
+
+    font-size: 30px;
+
+}
+
+.search {
+
+    width: 100%;
+
+    padding: 15px;
+
+    background: #151a27;
+
+    border: 1px solid #30394c;
+
+    border-radius: 9px;
+
+    color: white;
+
+    margin-bottom: 30px;
+
+    font-size: 16px;
+
+}
+
+.products {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+    gap: 20px;
+
+}
+
+.product {
+
+    background: #151a27;
+
+    border: 1px solid #252d3d;
+
+    border-radius: 13px;
+
+    padding: 20px;
+
+    transition: 0.2s;
+
+}
+
+.product:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #50aaff;
+
+}
+
+.product .picture {
+
+    height: 130px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 65px;
+
+}
+
+.product h3 {
+
+    margin: 12px 0;
+
+}
+
+.price {
+
+    color: #50aaff;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+
+}
+
+button {
+
+    background: #268cff;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    width: 100%;
+
+    font-size: 15px;
+
+}
+
+button:hover {
+
+    background: #0873e8;
+
+}
+
+.cart {
+
+    color: #50aaff;
+
+    font-weight: bold;
+
+}
+
+footer {
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #737e91;
+
+    border-top: 1px solid #222735;
+
+}
+.product .picture {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.product .picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">TECHZONE</div>
+
+    <nav>
+
+        <a href="#catalog">Каталог</a>
+
+        <a href="#cart">Корзина</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Техника для твоего мира</h1>
+
+    <p>Компьютерные девайсы и аксессуары в одном месте.</p>
+
+</section>
+
+<section class="catalog" id="catalog">
+
+    <h2>Наш каталог</h2>
+
+    <input
+
+        class="search"
+
+        id="search"
+
+        placeholder="Поиск товаров..."
+
+        oninput="searchProducts()"
+
+    >
+
+    <div class="products" id="products">
+
+        <div class="product">
+
+            <div class="picture">
+    <img src="images/keyboard.webp" alt="Клавиатура">
+</div>
+
+            <h3>Игровая клавиатура</h3>
+
+            <p>Механическая RGB</p>
+
+            <div class="price">4 990 ₽</div>
+
+            <button onclick="addToCart('Игровая клавиатура', 4990)">
+
+                В корзину
+
+            </button>
+
+        </div>
+
+        <div class="product">
+
+            <div class="picture">
+    <img src="images/mouse.webp" alt="Мышь">
+</div>
+
+            <h3>Игровая мышь</h3>
+
+            <p>Точная сенсорная мышь</p>
+
+            <div class="price">2 490 ₽</div>
+
+            <button onclick="addToCart('Игровая мышь', 2490)">
+
+                В корзину
+
+            </button>
+
+        </div>
+
+        <div class="product">
+
+            <div class="picture">
+    <img src="images/headphones.webp" alt="Наушники">
+</div>
+
+            <h3>Наушники</h3>
+
+            <p>Объёмный звук</p>
+
+            <div class="price">3 990 ₽</div>
+
+            <button onclick="addToCart('Наушники', 3990)">
+
+                В корзину
+
+            </button>
+
+        </div>
+
+        <div class="product">
+
+            <div class="picture">
+    <img src="images/monitor.webp" alt="Монитор">
+</div>
+
+            <h3>Монитор</h3>
+
+            <p>144 Гц, Full HD</p>
+
+            <div class="price">12 990 ₽</div>
+
+            <button onclick="addToCart('Монитор', 12990)">
+
+                В корзину
+
+            </button>
+
+        </div>
+
+</section>
+
+<section class="catalog" id="cart">
+
+    <h2>Корзина</h2>
+
+    <p id="cartItems">Пока ничего нет</p>
+
+    <h3 id="total" style="margin-top:20px">Итого: 0 ₽</h3>
+
+</section>
+
+<footer>
+
+    TECHZONE © 2026 — Магазин компьютерных девайсов
+
+</footer>
+
+<script>
+
+let cart = [];
+
+let total = 0;
+
+function addToCart(name, price) {
+
+    cart.push({name, price});
+
+    total += price;
+
+    document.getElementById("cartItems").innerHTML =
+
+        cart.map(item => item.name + " — " + item.price + " ₽").join("
+");
+
+    document.getElementById("total").textContent =
+
+        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+
+}
+
+function searchProducts() {
+
+    let query = document.getElementById("search").value.toLowerCase();
+
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+
+        product.style.display =
+
+            product.textContent.toLowerCase().includes(query)
+
+            ? "block" : "none";
+
+    });
+
+}
+
+</script>
+
+</body><script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name, price});
+
+    document.getElementById("cartItems").innerHTML =
+        cart.map((item, index) =>
+            item.name + " — " + item.price + " ₽ " +
+            `<button onclick="removeFromCart(${index})">Удалить</button>`
+        ).join("
+");
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    document.getElementById("total").textContent =
+        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById("cartItems").innerHTML =
+        cart.length
+        ? cart.map((item, index) =>
+            item.name + " — " + item.price + " ₽ " +
+            `<button onclick="removeFromCart(${index})">Удалить</button>`
+        ).join("
+")
+        : "Корзина пока пустая";
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    document.getElementById("total").textContent =
+        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+}
+</script>
+
+</html>
